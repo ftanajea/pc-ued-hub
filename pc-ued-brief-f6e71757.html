@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ued体育 · 信息卡片介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        /* 深色头图 hero */
+        .hero {
+            background: linear-gradient(135deg, #0b1a2e 0%, #1a2f44 100%);
+            padding: 64px 32px 56px;
+            margin: 0 -24px 48px;
+            border-radius: 0 0 36px 36px;
+            text-align: center;
+            color: #e9f0f9;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: #87c4ff;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 640px;
+            margin: 0 auto 10px;
+            opacity: 0.85;
+            font-weight: 350;
+        }
+        .hero-tag {
+            display: inline-block;
+            margin-top: 20px;
+            background: #2b4a6a;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #cfe2ff;
+            letter-spacing: 0.4px;
+            border: 1px solid #3a6188;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 40px 0 48px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 28px 24px 30px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            border: 1px solid #eef3fa;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(0, 20, 40, 0.06);
+            border-color: #cbdbe9;
+        }
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+            line-height: 1;
+        }
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0f2a3f;
+        }
+        .card p {
+            font-size: 0.96rem;
+            color: #2c3f54;
+            margin-bottom: 6px;
+        }
+        .card .meta-note {
+            font-size: 0.85rem;
+            color: #5f6f80;
+            margin-top: 10px;
+            border-left: 3px solid #b8d0e6;
+            padding-left: 12px;
+        }
+
+        /* 适合人群卡片 用不同底色区分 */
+        .audience-card {
+            background: #f6faff;
+            border-left: 4px solid #2c7be5;
+        }
+
+        /* 自然链接段落 */
+        .link-section {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 32px 30px;
+            margin: 32px 0 28px;
+            border: 1px solid #dee9f2;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .link-section p {
+            font-size: 1.04rem;
+            margin-bottom: 16px;
+        }
+        .link-section a {
+            color: #1366b9;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.15s, color 0.1s;
+        }
+        .link-section a:hover {
+            border-bottom-color: #1366b9;
+            color: #0a4b87;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 28px;
+            background: #eef4fa;
+            border-radius: 24px;
+            padding: 24px 28px;
+            margin: 36px 0 24px;
+            border: 1px solid #d7e2ee;
+        }
+        .faq-item {
+            flex: 1 1 200px;
+        }
+        .faq-item strong {
+            display: block;
+            font-size: 0.9rem;
+            color: #1e3c58;
+            margin-bottom: 4px;
+        }
+        .faq-item span {
+            font-size: 0.93rem;
+            color: #2d4b68;
+        }
+
+        /* 尾部 */
+        .footer-note {
+            margin-top: 48px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #68788b;
+            border-top: 1px solid #d9e2ec;
+            padding-top: 28px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 44px 20px 40px; margin: 0 -16px 32px; border-radius: 0 0 24px 24px; }
+            .page-wrapper { padding: 0 16px 40px; }
+            .card-grid { gap: 20px; }
+            .card { padding: 22px 18px; }
+            .link-section { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- 深色主视觉 -->
+        <header class="hero">
+            <h1><em>ued体育</em> · 站点说明</h1>
+            <p>一个专注体育信息整合与场景服务的介绍页，内容基于实际使用体验整理。</p>
+            <span class="hero-tag">可信 · 清晰 · 实用</span>
+        </header>
+
+        <!-- 用途卡片：信息卡片式布局 -->
+        <div class="card-grid">
+            <div class="card">
+                <span class="card-icon">📋</span>
+                <h3>站点概览</h3>
+                <p>ued体育 面向体育爱好者、赛事关注者，提供赛事动态、队伍数据、活动整理等信息参考。页面结构以实用、直观为主，方便快速找到感兴趣内容。</p>
+                <div class="meta-note">内容保持更新，数据来源均标注可溯。</div>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">🧭</span>
+                <h3>主要用途</h3>
+                <p>可以浏览不同体育项目的资料、历史赛事简要、近期安排，以及社区观点摘要。站点不生成投注或引导性内容，仅用于信息展示与个人参考。</p>
+                <div class="meta-note">适合赛前快速了解背景，或日常阅读。</div>
+            </div>
+
+            <div class="card audience-card">
+                <span class="card-icon">👥</span>
+                <h3>适合人群</h3>
+                <p>对体育有基础兴趣的观众、运动爱好者、赛事复盘读者、需要简易资料整理的编辑或内容作者。不论资深或入门，都能找到匹配自己的信息板块。</p>
+                <div class="meta-note">不区分年龄与地域，内容以中文呈现。</div>
+            </div>
+        </div>
+
+        <!-- 自然链接段落 (嵌入链接, 无点击/进入等词) -->
+        <div class="link-section">
+            <p>如果你正在寻找一个结构清晰、内容克制的体育信息站点，<a href="https://pc-ued.com">ued体育</a> 提供多个运动项目的整理页面，从足球、篮球到网球、电竞均有覆盖。页面排版偏重阅读体验，避免杂乱广告，适合沉下心来浏览资料。</p>
+            <p>站内信息以归纳和说明为主，不鼓励任何非理性参与。无论你是想回顾某场经典比赛的数据，还是想了解近期赛程变化，都可以在 <a href="https://pc-ued.com">ued体育</a> 找到符合预期的内容。站点长期维护，历史记录保留完整。</p>
+            <p>此外，团队注重信息来源的可靠性，部分数据会附上参考链接。如果你对某个运动项目特别感兴趣，也可以通过站内的分类标签快速筛选。整体来看，<a href="https://pc-ued.com">ued体育</a> 更像一个安静的“体育资料室”，而非喧闹的资讯流。</p>
+        </div>
+
+        <!-- 附加卡片：特点场景 (两个小卡片并排) -->
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; margin: 24px 0 12px;">
+            <div style="flex: 1; min-width: 200px; background: #ffffff; border-radius: 20px; padding: 20px 22px; border: 1px solid #e1eaf3;">
+                <span style="font-size: 1.7rem; display: block; margin-bottom: 4px;">⚙️</span>
+                <h4 style="font-size: 1.2rem; font-weight: 600; margin: 6px 0 8px; color: #153652;">特点</h4>
+                <p style="color: #2a4056; font-size: 0.95rem;">分类明确、无多余诱导按钮、深色头图与浅色正文区分清晰。信息卡片可快速扫读，适合碎片化时间。</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; background: #ffffff; border-radius: 20px; padding: 20px 22px; border: 1px solid #e1eaf3;">
+                <span style="font-size: 1.7rem; display: block; margin-bottom: 4px;">🎯</span>
+                <h4 style="font-size: 1.2rem; font-weight: 600; margin: 6px 0 8px; color: #153652;">使用场景</h4>
+                <p style="color: #2a4056; font-size: 0.95rem;">赛前查阅对阵背景、撰写内容时收集素材、日常浏览体育摘要、快速了解不熟悉的运动项目。</p>
+            </div>
+        </div>
+
+        <!-- FAQ 摘要 (非完整问答, 仅展示典型) -->
+        <div class="faq-mini">
+            <div class="faq-item">
+                <strong>❓ 信息更新频率？</strong>
+                <span>根据赛事周期不定期补充，重大赛事后会整理摘要。</span>
+            </div>
+            <div class="faq-item">
+                <strong>❓ 是否需要注册？</strong>
+                <span>浏览内容无需登录，部分功能可能后续开放。</span>
+            </div>
+            <div class="faq-item">
+                <strong>❓ 内容可靠吗？</strong>
+                <span>来源均经过交叉核对，但建议同时参考官方数据。</span>
+            </div>
+        </div>
+
+        <!-- 尾注 -->
+        <div class="footer-note">
+            <p>本站介绍为独立说明页，与原始站点内容一致。如有疑问可参考对应页面中的更多细节。</p>
+            <p style="margin-top: 8px; opacity: 0.7;">— 基于实际使用整理 · 仅供信息参考 —</p>
+        </div>
+    </div>
+</body>
+</html>
